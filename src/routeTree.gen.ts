@@ -9,44 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
-import { Route as AuthenticatedTopicsRouteImport } from './routes/_authenticated/topics'
-import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
-import { Route as AuthenticatedRolesRouteImport } from './routes/_authenticated/roles'
-import { Route as AuthenticatedRadarRouteImport } from './routes/_authenticated/radar'
-import { Route as AuthenticatedNewChannelsRouteImport } from './routes/_authenticated/new-channels'
-import { Route as AuthenticatedKnowledgeRouteImport } from './routes/_authenticated/knowledge'
-import { Route as AuthenticatedKanbanRouteImport } from './routes/_authenticated/kanban'
-import { Route as AuthenticatedIntegrationsRouteImport } from './routes/_authenticated/integrations'
-import { Route as AuthenticatedDigestsRouteImport } from './routes/_authenticated/digests'
-import { Route as AuthenticatedCommentsRouteImport } from './routes/_authenticated/comments'
-import { Route as AuthenticatedChannelsRouteImport } from './routes/_authenticated/channels'
 import { Route as AuthenticatedBriefingRouteImport } from './routes/_authenticated/briefing'
+import { Route as AuthenticatedChannelsRouteImport } from './routes/_authenticated/channels'
+import { Route as AuthenticatedCommentsRouteImport } from './routes/_authenticated/comments'
+import { Route as AuthenticatedDigestsRouteImport } from './routes/_authenticated/digests'
+import { Route as AuthenticatedIntegrationsRouteImport } from './routes/_authenticated/integrations'
+import { Route as AuthenticatedKanbanRouteImport } from './routes/_authenticated/kanban'
+import { Route as AuthenticatedKnowledgeRouteImport } from './routes/_authenticated/knowledge'
+import { Route as AuthenticatedNewChannelsRouteImport } from './routes/_authenticated/new-channels'
+import { Route as AuthenticatedRadarRouteImport } from './routes/_authenticated/radar'
+import { Route as AuthenticatedRolesRouteImport } from './routes/_authenticated/roles'
+import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
+import { Route as AuthenticatedTopicsRouteImport } from './routes/_authenticated/topics'
+import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as AuthenticatedBriefingIndexRouteImport } from './routes/_authenticated/briefing.index'
-import { Route as AuthenticatedTopicsIdRouteImport } from './routes/_authenticated/topics.$id'
-import { Route as AuthenticatedSavedIdRouteImport } from './routes/_authenticated/saved.$id'
-import { Route as AuthenticatedMaterialsIdRouteImport } from './routes/_authenticated/materials.$id'
 import { Route as AuthenticatedBriefingIdRouteImport } from './routes/_authenticated/briefing.$id'
-import { Route as ApiPublicSyncYoutubeRouteImport } from './routes/api/public/sync/youtube'
-import { Route as ApiPublicReviewIdRouteImport } from './routes/api/public/review/$id'
-import { Route as ApiPublicHooksYoutubePlaylistRouteImport } from './routes/api/public/hooks/youtube-playlist'
-import { Route as ApiPublicHooksYoutubeChannelsRouteImport } from './routes/api/public/hooks/youtube-channels'
-import { Route as ApiPublicHooksWeeklyDigestRouteImport } from './routes/api/public/hooks/weekly-digest'
-import { Route as ApiPublicHooksWatchlistRouteImport } from './routes/api/public/hooks/watchlist'
-import { Route as ApiPublicHooksTelegramDigestRouteImport } from './routes/api/public/hooks/telegram-digest'
-import { Route as ApiPublicHooksDailyRefreshRouteImport } from './routes/api/public/hooks/daily-refresh'
+import { Route as AuthenticatedMaterialsIdRouteImport } from './routes/_authenticated/materials.$id'
+import { Route as AuthenticatedSavedIdRouteImport } from './routes/_authenticated/saved.$id'
+import { Route as AuthenticatedTopicsIdRouteImport } from './routes/_authenticated/topics.$id'
 import { Route as ApiPublicGoogleCallbackRouteImport } from './routes/api/public/google/callback'
+import { Route as ApiPublicHooksDailyRefreshRouteImport } from './routes/api/public/hooks/daily-refresh'
+import { Route as ApiPublicHooksTelegramDigestRouteImport } from './routes/api/public/hooks/telegram-digest'
+import { Route as ApiPublicHooksWatchlistRouteImport } from './routes/api/public/hooks/watchlist'
+import { Route as ApiPublicHooksWeeklyDigestRouteImport } from './routes/api/public/hooks/weekly-digest'
+import { Route as ApiPublicHooksYoutubeChannelsRouteImport } from './routes/api/public/hooks/youtube-channels'
+import { Route as ApiPublicHooksYoutubePlaylistRouteImport } from './routes/api/public/hooks/youtube-playlist'
+import { Route as ApiPublicReviewIdRouteImport } from './routes/api/public/review/$id'
+import { Route as ApiPublicSyncYoutubeRouteImport } from './routes/api/public/sync/youtube'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -54,45 +54,24 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
-  id: '/api/transcribe',
-  path: '/api/transcribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedTopicsRoute = AuthenticatedTopicsRouteImport.update({
-  id: '/topics',
-  path: '/topics',
+const AuthenticatedBriefingRoute = AuthenticatedBriefingRouteImport.update({
+  id: '/briefing',
+  path: '/briefing',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
-  id: '/saved',
-  path: '/saved',
+const AuthenticatedChannelsRoute = AuthenticatedChannelsRouteImport.update({
+  id: '/channels',
+  path: '/channels',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedRolesRoute = AuthenticatedRolesRouteImport.update({
-  id: '/roles',
-  path: '/roles',
+const AuthenticatedCommentsRoute = AuthenticatedCommentsRouteImport.update({
+  id: '/comments',
+  path: '/comments',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedRadarRoute = AuthenticatedRadarRouteImport.update({
-  id: '/radar',
-  path: '/radar',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedNewChannelsRoute =
-  AuthenticatedNewChannelsRouteImport.update({
-    id: '/new-channels',
-    path: '/new-channels',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedKnowledgeRoute = AuthenticatedKnowledgeRouteImport.update({
-  id: '/knowledge',
-  path: '/knowledge',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedKanbanRoute = AuthenticatedKanbanRouteImport.update({
-  id: '/kanban',
-  path: '/kanban',
+const AuthenticatedDigestsRoute = AuthenticatedDigestsRouteImport.update({
+  id: '/digests',
+  path: '/digests',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedIntegrationsRoute =
@@ -101,25 +80,46 @@ const AuthenticatedIntegrationsRoute =
     path: '/integrations',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedDigestsRoute = AuthenticatedDigestsRouteImport.update({
-  id: '/digests',
-  path: '/digests',
+const AuthenticatedKanbanRoute = AuthenticatedKanbanRouteImport.update({
+  id: '/kanban',
+  path: '/kanban',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedCommentsRoute = AuthenticatedCommentsRouteImport.update({
-  id: '/comments',
-  path: '/comments',
+const AuthenticatedKnowledgeRoute = AuthenticatedKnowledgeRouteImport.update({
+  id: '/knowledge',
+  path: '/knowledge',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedChannelsRoute = AuthenticatedChannelsRouteImport.update({
-  id: '/channels',
-  path: '/channels',
+const AuthenticatedNewChannelsRoute =
+  AuthenticatedNewChannelsRouteImport.update({
+    id: '/new-channels',
+    path: '/new-channels',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRadarRoute = AuthenticatedRadarRouteImport.update({
+  id: '/radar',
+  path: '/radar',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedBriefingRoute = AuthenticatedBriefingRouteImport.update({
-  id: '/briefing',
-  path: '/briefing',
+const AuthenticatedRolesRoute = AuthenticatedRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTopicsRoute = AuthenticatedTopicsRouteImport.update({
+  id: '/topics',
+  path: '/topics',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
+  id: '/api/transcribe',
+  path: '/api/transcribe',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedBriefingIndexRoute =
   AuthenticatedBriefingIndexRouteImport.update({
@@ -127,15 +127,10 @@ const AuthenticatedBriefingIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedBriefingRoute,
   } as any)
-const AuthenticatedTopicsIdRoute = AuthenticatedTopicsIdRouteImport.update({
+const AuthenticatedBriefingIdRoute = AuthenticatedBriefingIdRouteImport.update({
   id: '/$id',
   path: '/$id',
-  getParentRoute: () => AuthenticatedTopicsRoute,
-} as any)
-const AuthenticatedSavedIdRoute = AuthenticatedSavedIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthenticatedSavedRoute,
+  getParentRoute: () => AuthenticatedBriefingRoute,
 } as any)
 const AuthenticatedMaterialsIdRoute =
   AuthenticatedMaterialsIdRouteImport.update({
@@ -143,25 +138,42 @@ const AuthenticatedMaterialsIdRoute =
     path: '/materials/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedBriefingIdRoute = AuthenticatedBriefingIdRouteImport.update({
+const AuthenticatedSavedIdRoute = AuthenticatedSavedIdRouteImport.update({
   id: '/$id',
   path: '/$id',
-  getParentRoute: () => AuthenticatedBriefingRoute,
+  getParentRoute: () => AuthenticatedSavedRoute,
 } as any)
-const ApiPublicSyncYoutubeRoute = ApiPublicSyncYoutubeRouteImport.update({
-  id: '/api/public/sync/youtube',
-  path: '/api/public/sync/youtube',
+const AuthenticatedTopicsIdRoute = AuthenticatedTopicsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedTopicsRoute,
+} as any)
+const ApiPublicGoogleCallbackRoute = ApiPublicGoogleCallbackRouteImport.update({
+  id: '/api/public/google/callback',
+  path: '/api/public/google/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicReviewIdRoute = ApiPublicReviewIdRouteImport.update({
-  id: '/api/public/review/$id',
-  path: '/api/public/review/$id',
+const ApiPublicHooksDailyRefreshRoute =
+  ApiPublicHooksDailyRefreshRouteImport.update({
+    id: '/api/public/hooks/daily-refresh',
+    path: '/api/public/hooks/daily-refresh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicHooksTelegramDigestRoute =
+  ApiPublicHooksTelegramDigestRouteImport.update({
+    id: '/api/public/hooks/telegram-digest',
+    path: '/api/public/hooks/telegram-digest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicHooksWatchlistRoute = ApiPublicHooksWatchlistRouteImport.update({
+  id: '/api/public/hooks/watchlist',
+  path: '/api/public/hooks/watchlist',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicHooksYoutubePlaylistRoute =
-  ApiPublicHooksYoutubePlaylistRouteImport.update({
-    id: '/api/public/hooks/youtube-playlist',
-    path: '/api/public/hooks/youtube-playlist',
+const ApiPublicHooksWeeklyDigestRoute =
+  ApiPublicHooksWeeklyDigestRouteImport.update({
+    id: '/api/public/hooks/weekly-digest',
+    path: '/api/public/hooks/weekly-digest',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicHooksYoutubeChannelsRoute =
@@ -170,32 +182,20 @@ const ApiPublicHooksYoutubeChannelsRoute =
     path: '/api/public/hooks/youtube-channels',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicHooksWeeklyDigestRoute =
-  ApiPublicHooksWeeklyDigestRouteImport.update({
-    id: '/api/public/hooks/weekly-digest',
-    path: '/api/public/hooks/weekly-digest',
+const ApiPublicHooksYoutubePlaylistRoute =
+  ApiPublicHooksYoutubePlaylistRouteImport.update({
+    id: '/api/public/hooks/youtube-playlist',
+    path: '/api/public/hooks/youtube-playlist',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicHooksWatchlistRoute = ApiPublicHooksWatchlistRouteImport.update({
-  id: '/api/public/hooks/watchlist',
-  path: '/api/public/hooks/watchlist',
+const ApiPublicReviewIdRoute = ApiPublicReviewIdRouteImport.update({
+  id: '/api/public/review/$id',
+  path: '/api/public/review/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicHooksTelegramDigestRoute =
-  ApiPublicHooksTelegramDigestRouteImport.update({
-    id: '/api/public/hooks/telegram-digest',
-    path: '/api/public/hooks/telegram-digest',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicHooksDailyRefreshRoute =
-  ApiPublicHooksDailyRefreshRouteImport.update({
-    id: '/api/public/hooks/daily-refresh',
-    path: '/api/public/hooks/daily-refresh',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicGoogleCallbackRoute = ApiPublicGoogleCallbackRouteImport.update({
-  id: '/api/public/google/callback',
-  path: '/api/public/google/callback',
+const ApiPublicSyncYoutubeRoute = ApiPublicSyncYoutubeRouteImport.update({
+  id: '/api/public/sync/youtube',
+  path: '/api/public/sync/youtube',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -406,18 +406,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/': {
@@ -427,81 +427,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/transcribe': {
-      id: '/api/transcribe'
-      path: '/api/transcribe'
-      fullPath: '/api/transcribe'
-      preLoaderRoute: typeof ApiTranscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/topics': {
-      id: '/_authenticated/topics'
-      path: '/topics'
-      fullPath: '/topics'
-      preLoaderRoute: typeof AuthenticatedTopicsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/saved': {
-      id: '/_authenticated/saved'
-      path: '/saved'
-      fullPath: '/saved'
-      preLoaderRoute: typeof AuthenticatedSavedRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/roles': {
-      id: '/_authenticated/roles'
-      path: '/roles'
-      fullPath: '/roles'
-      preLoaderRoute: typeof AuthenticatedRolesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/radar': {
-      id: '/_authenticated/radar'
-      path: '/radar'
-      fullPath: '/radar'
-      preLoaderRoute: typeof AuthenticatedRadarRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/new-channels': {
-      id: '/_authenticated/new-channels'
-      path: '/new-channels'
-      fullPath: '/new-channels'
-      preLoaderRoute: typeof AuthenticatedNewChannelsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/knowledge': {
-      id: '/_authenticated/knowledge'
-      path: '/knowledge'
-      fullPath: '/knowledge'
-      preLoaderRoute: typeof AuthenticatedKnowledgeRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/kanban': {
-      id: '/_authenticated/kanban'
-      path: '/kanban'
-      fullPath: '/kanban'
-      preLoaderRoute: typeof AuthenticatedKanbanRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/integrations': {
-      id: '/_authenticated/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof AuthenticatedIntegrationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/digests': {
-      id: '/_authenticated/digests'
-      path: '/digests'
-      fullPath: '/digests'
-      preLoaderRoute: typeof AuthenticatedDigestsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/comments': {
-      id: '/_authenticated/comments'
-      path: '/comments'
-      fullPath: '/comments'
-      preLoaderRoute: typeof AuthenticatedCommentsRouteImport
+    '/_authenticated/briefing': {
+      id: '/_authenticated/briefing'
+      path: '/briefing'
+      fullPath: '/briefing'
+      preLoaderRoute: typeof AuthenticatedBriefingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/channels': {
@@ -511,12 +441,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedChannelsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/briefing': {
-      id: '/_authenticated/briefing'
-      path: '/briefing'
-      fullPath: '/briefing'
-      preLoaderRoute: typeof AuthenticatedBriefingRouteImport
+    '/_authenticated/comments': {
+      id: '/_authenticated/comments'
+      path: '/comments'
+      fullPath: '/comments'
+      preLoaderRoute: typeof AuthenticatedCommentsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/digests': {
+      id: '/_authenticated/digests'
+      path: '/digests'
+      fullPath: '/digests'
+      preLoaderRoute: typeof AuthenticatedDigestsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/integrations': {
+      id: '/_authenticated/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AuthenticatedIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/kanban': {
+      id: '/_authenticated/kanban'
+      path: '/kanban'
+      fullPath: '/kanban'
+      preLoaderRoute: typeof AuthenticatedKanbanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/knowledge': {
+      id: '/_authenticated/knowledge'
+      path: '/knowledge'
+      fullPath: '/knowledge'
+      preLoaderRoute: typeof AuthenticatedKnowledgeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/new-channels': {
+      id: '/_authenticated/new-channels'
+      path: '/new-channels'
+      fullPath: '/new-channels'
+      preLoaderRoute: typeof AuthenticatedNewChannelsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/radar': {
+      id: '/_authenticated/radar'
+      path: '/radar'
+      fullPath: '/radar'
+      preLoaderRoute: typeof AuthenticatedRadarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/roles': {
+      id: '/_authenticated/roles'
+      path: '/roles'
+      fullPath: '/roles'
+      preLoaderRoute: typeof AuthenticatedRolesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/saved': {
+      id: '/_authenticated/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof AuthenticatedSavedRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/topics': {
+      id: '/_authenticated/topics'
+      path: '/topics'
+      fullPath: '/topics'
+      preLoaderRoute: typeof AuthenticatedTopicsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/transcribe': {
+      id: '/api/transcribe'
+      path: '/api/transcribe'
+      fullPath: '/api/transcribe'
+      preLoaderRoute: typeof ApiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/briefing/': {
       id: '/_authenticated/briefing/'
@@ -525,19 +525,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBriefingIndexRouteImport
       parentRoute: typeof AuthenticatedBriefingRoute
     }
-    '/_authenticated/topics/$id': {
-      id: '/_authenticated/topics/$id'
+    '/_authenticated/briefing/$id': {
+      id: '/_authenticated/briefing/$id'
       path: '/$id'
-      fullPath: '/topics/$id'
-      preLoaderRoute: typeof AuthenticatedTopicsIdRouteImport
-      parentRoute: typeof AuthenticatedTopicsRoute
-    }
-    '/_authenticated/saved/$id': {
-      id: '/_authenticated/saved/$id'
-      path: '/$id'
-      fullPath: '/saved/$id'
-      preLoaderRoute: typeof AuthenticatedSavedIdRouteImport
-      parentRoute: typeof AuthenticatedSavedRoute
+      fullPath: '/briefing/$id'
+      preLoaderRoute: typeof AuthenticatedBriefingIdRouteImport
+      parentRoute: typeof AuthenticatedBriefingRoute
     }
     '/_authenticated/materials/$id': {
       id: '/_authenticated/materials/$id'
@@ -546,60 +539,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMaterialsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/briefing/$id': {
-      id: '/_authenticated/briefing/$id'
+    '/_authenticated/saved/$id': {
+      id: '/_authenticated/saved/$id'
       path: '/$id'
-      fullPath: '/briefing/$id'
-      preLoaderRoute: typeof AuthenticatedBriefingIdRouteImport
-      parentRoute: typeof AuthenticatedBriefingRoute
+      fullPath: '/saved/$id'
+      preLoaderRoute: typeof AuthenticatedSavedIdRouteImport
+      parentRoute: typeof AuthenticatedSavedRoute
     }
-    '/api/public/sync/youtube': {
-      id: '/api/public/sync/youtube'
-      path: '/api/public/sync/youtube'
-      fullPath: '/api/public/sync/youtube'
-      preLoaderRoute: typeof ApiPublicSyncYoutubeRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/topics/$id': {
+      id: '/_authenticated/topics/$id'
+      path: '/$id'
+      fullPath: '/topics/$id'
+      preLoaderRoute: typeof AuthenticatedTopicsIdRouteImport
+      parentRoute: typeof AuthenticatedTopicsRoute
     }
-    '/api/public/review/$id': {
-      id: '/api/public/review/$id'
-      path: '/api/public/review/$id'
-      fullPath: '/api/public/review/$id'
-      preLoaderRoute: typeof ApiPublicReviewIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/youtube-playlist': {
-      id: '/api/public/hooks/youtube-playlist'
-      path: '/api/public/hooks/youtube-playlist'
-      fullPath: '/api/public/hooks/youtube-playlist'
-      preLoaderRoute: typeof ApiPublicHooksYoutubePlaylistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/youtube-channels': {
-      id: '/api/public/hooks/youtube-channels'
-      path: '/api/public/hooks/youtube-channels'
-      fullPath: '/api/public/hooks/youtube-channels'
-      preLoaderRoute: typeof ApiPublicHooksYoutubeChannelsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/weekly-digest': {
-      id: '/api/public/hooks/weekly-digest'
-      path: '/api/public/hooks/weekly-digest'
-      fullPath: '/api/public/hooks/weekly-digest'
-      preLoaderRoute: typeof ApiPublicHooksWeeklyDigestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/watchlist': {
-      id: '/api/public/hooks/watchlist'
-      path: '/api/public/hooks/watchlist'
-      fullPath: '/api/public/hooks/watchlist'
-      preLoaderRoute: typeof ApiPublicHooksWatchlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/telegram-digest': {
-      id: '/api/public/hooks/telegram-digest'
-      path: '/api/public/hooks/telegram-digest'
-      fullPath: '/api/public/hooks/telegram-digest'
-      preLoaderRoute: typeof ApiPublicHooksTelegramDigestRouteImport
+    '/api/public/google/callback': {
+      id: '/api/public/google/callback'
+      path: '/api/public/google/callback'
+      fullPath: '/api/public/google/callback'
+      preLoaderRoute: typeof ApiPublicGoogleCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/daily-refresh': {
@@ -609,11 +567,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksDailyRefreshRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/google/callback': {
-      id: '/api/public/google/callback'
-      path: '/api/public/google/callback'
-      fullPath: '/api/public/google/callback'
-      preLoaderRoute: typeof ApiPublicGoogleCallbackRouteImport
+    '/api/public/hooks/telegram-digest': {
+      id: '/api/public/hooks/telegram-digest'
+      path: '/api/public/hooks/telegram-digest'
+      fullPath: '/api/public/hooks/telegram-digest'
+      preLoaderRoute: typeof ApiPublicHooksTelegramDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/watchlist': {
+      id: '/api/public/hooks/watchlist'
+      path: '/api/public/hooks/watchlist'
+      fullPath: '/api/public/hooks/watchlist'
+      preLoaderRoute: typeof ApiPublicHooksWatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/weekly-digest': {
+      id: '/api/public/hooks/weekly-digest'
+      path: '/api/public/hooks/weekly-digest'
+      fullPath: '/api/public/hooks/weekly-digest'
+      preLoaderRoute: typeof ApiPublicHooksWeeklyDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/youtube-channels': {
+      id: '/api/public/hooks/youtube-channels'
+      path: '/api/public/hooks/youtube-channels'
+      fullPath: '/api/public/hooks/youtube-channels'
+      preLoaderRoute: typeof ApiPublicHooksYoutubeChannelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/youtube-playlist': {
+      id: '/api/public/hooks/youtube-playlist'
+      path: '/api/public/hooks/youtube-playlist'
+      fullPath: '/api/public/hooks/youtube-playlist'
+      preLoaderRoute: typeof ApiPublicHooksYoutubePlaylistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/review/$id': {
+      id: '/api/public/review/$id'
+      path: '/api/public/review/$id'
+      fullPath: '/api/public/review/$id'
+      preLoaderRoute: typeof ApiPublicReviewIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync/youtube': {
+      id: '/api/public/sync/youtube'
+      path: '/api/public/sync/youtube'
+      fullPath: '/api/public/sync/youtube'
+      preLoaderRoute: typeof ApiPublicSyncYoutubeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

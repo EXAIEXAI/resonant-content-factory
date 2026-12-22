@@ -649,6 +649,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_workspace_member: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       search_book_chunks: {
         Args: { per_book?: number; q: string }
         Returns: {

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797930315658,
+      "tag": "0000_restrict_shared_tables_to_workspace_members",
+      "breakpoints": true
+    }
+  ]
+}

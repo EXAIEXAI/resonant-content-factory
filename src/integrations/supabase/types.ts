@@ -27,8 +27,9 @@ export type Database = {
           title: string
           url: string
           user_id: string
-          weight_factors: Json
+          weight_factors: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -41,7 +42,7 @@ export type Database = {
           title: string
           url: string
           user_id: string
-          weight_factors?: Json
+          weight_factors?: NonNullable<Json>
         }
         Update: {
           active?: boolean
@@ -55,7 +56,7 @@ export type Database = {
           title?: string
           url?: string
           user_id?: string
-          weight_factors?: Json
+          weight_factors?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -73,6 +74,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -126,6 +128,7 @@ export type Database = {
           topic_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -166,6 +169,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content_json?: Json | null
@@ -202,6 +206,7 @@ export type Database = {
           timecode: string | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           created_at?: string
@@ -255,6 +260,7 @@ export type Database = {
           youtube_scopes: string | null
           youtube_token_expires_at: string | null
         }
+        ComputedFields: never
         Insert: {
           connected_at?: string
           drive_access_token?: string | null
@@ -312,6 +318,7 @@ export type Database = {
           youtube_api_key: string | null
           youtube_playlist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drive_folder_id?: string | null
@@ -352,6 +359,7 @@ export type Database = {
           seq: number
           tsv: unknown
         }
+        ComputedFields: never
         Insert: {
           author: string
           book: string
@@ -359,7 +367,7 @@ export type Database = {
           created_at?: string
           id?: string
           seq: number
-          tsv?: unknown
+          tsv?: never
         }
         Update: {
           author?: string
@@ -368,7 +376,7 @@ export type Database = {
           created_at?: string
           id?: string
           seq?: number
-          tsv?: unknown
+          tsv?: never
         }
         Relationships: []
       }
@@ -380,6 +388,7 @@ export type Database = {
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -402,7 +411,7 @@ export type Database = {
           category: string | null
           channel_id: string | null
           channel_title: string | null
-          chapters: Json
+          chapters: NonNullable<Json>
           comments_count: number | null
           created_at: string
           drive_file_id: string | null
@@ -427,17 +436,18 @@ export type Database = {
           summary: string | null
           thumbnail_url: string | null
           title: string
-          transcript_segments: Json
+          transcript_segments: NonNullable<Json>
           url: string | null
           user_id: string
           views: number | null
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           category?: string | null
           channel_id?: string | null
           channel_title?: string | null
-          chapters?: Json
+          chapters?: NonNullable<Json>
           comments_count?: number | null
           created_at?: string
           drive_file_id?: string | null
@@ -462,7 +472,7 @@ export type Database = {
           summary?: string | null
           thumbnail_url?: string | null
           title: string
-          transcript_segments?: Json
+          transcript_segments?: NonNullable<Json>
           url?: string | null
           user_id: string
           views?: number | null
@@ -472,7 +482,7 @@ export type Database = {
           category?: string | null
           channel_id?: string | null
           channel_title?: string | null
-          chapters?: Json
+          chapters?: NonNullable<Json>
           comments_count?: number | null
           created_at?: string
           drive_file_id?: string | null
@@ -497,7 +507,7 @@ export type Database = {
           summary?: string | null
           thumbnail_url?: string | null
           title?: string
-          transcript_segments?: Json
+          transcript_segments?: NonNullable<Json>
           url?: string | null
           user_id?: string
           views?: number | null
@@ -522,6 +532,7 @@ export type Database = {
           purpose: string
           rules_json: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -544,7 +555,7 @@ export type Database = {
       }
       topics: {
         Row: {
-          angles: Json
+          angles: NonNullable<Json>
           chosen_angle: string | null
           created_at: string
           created_by: string | null
@@ -554,8 +565,9 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          angles?: Json
+          angles?: NonNullable<Json>
           chosen_angle?: string | null
           created_at?: string
           created_by?: string | null
@@ -566,7 +578,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          angles?: Json
+          angles?: NonNullable<Json>
           chosen_angle?: string | null
           created_at?: string
           created_by?: string | null
@@ -584,6 +596,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -605,6 +618,7 @@ export type Database = {
           playlist_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
